@@ -61,6 +61,8 @@ const skirtPile = new THREE.Mesh(
  }`,
   }),
 );
+// Composite the translucent fibres over the finished under-skirt color.
+skirtPile.renderOrder = 101;
 skirt.add(skirtPile);
 // A closed shell, from the outer lip around the rolled hem, up the reverse
 // of every pleat and back to the waist seam. Offsets are measured normal to

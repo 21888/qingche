@@ -8,6 +8,7 @@ const renderer = (() => {
     return new THREE.WebGLRenderer({
       canvas,
       alpha: true,
+      stencil: true,
       antialias: true,
       powerPreference: 'high-performance',
       preserveDrawingBuffer: false,

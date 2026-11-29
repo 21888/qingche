@@ -4,8 +4,12 @@ import { initHandGestures } from './interaction/hand-gestures.js';
 import { advanceKeyboardPull, handPull, initControls } from './interaction/controls.js';
 import { silkLightPhase } from './materials/wardrobe.js';
 import { TAU, clamp } from './math.js';
+import { modalBriefs } from './model/briefs.js';
+import { pelvicSaddle, yoke } from './model/pelvis.js';
+import { legs } from './model/stockings.js';
 import { dressHull } from './model/skirt-fit.js';
 import { poseHand } from './scene/glove.js';
+import { initPrivacyMask } from './scene/privacy-mask.js';
 import { body, camera, renderer, scene } from './scene/renderer.js';
 import { renderYarnShadows } from './scene/yarn-shadows.js';
 import { reflex, tickReflex } from './simulation/reflex.js';
@@ -19,6 +23,7 @@ import { initStageTools } from './ui/stage.js';
 
 import './styles.css';
 
+initPrivacyMask([modalBriefs, yoke, pelvicSaddle, ...legs.flatMap((leg) => [leg.skin, leg.cloth])]);
 initCamera();
 initMaterialChoices();
 initPanels();

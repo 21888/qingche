@@ -13,6 +13,7 @@ import {
   waistFit,
 } from '../model/skirt-fit.js';
 import { skirt, updateHemFacing } from '../model/skirt.js';
+import { privacyPanel } from '../scene/privacy-mask.js';
 import { updateEdgeShadow } from '../scene/hem-shadow.js';
 import { body } from '../scene/renderer.js';
 
@@ -413,6 +414,19 @@ function separatePanels(arr) {
     }
   }
 }
+// Compare the rendered hem with its settled shape, including pinned and rebounding poses.
+let settledHem;
+function updatePrivacyPanel() {
+  if (!settledHem) {
+    settledHem = Float32Array.from({ length: hemSegments }, (_, i) => attr.getY(i));
+  }
+  // A deliberate pull needs coverage early. Routine wind moves individual pleats
+  // much farther than that, so only an unusually high unassisted lift opens the panel.
+  const pulled = pinch && pinch.delta.lengthSq() > 0.04 ** 2;
+  const openAt = pulled ? 0.10 : 0.54;
+  const threshold = privacyPanel.visible ? 0.07 : openAt;
+  privacyPanel.visible = settledHem.some((y, i) => attr.getY(i) - y > threshold);
+}
 function flush() {
   if (!dirty) return;
   dirty = false;
@@ -434,6 +448,7 @@ function flush() {
     arr[i + 2] = z;
   }
   separatePanels(arr);
+  updatePrivacyPanel();
   attr.needsUpdate = true;
   geom.computeVertexNormals();
   closeNormalSeam(geom, skirtColumns, skirtRows);

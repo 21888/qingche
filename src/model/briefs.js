@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { common, surfaceMaterial } from '../materials/shaders.js';
 import { TAU, clamp, gauss, smooth } from '../math.js';
 import {
   briefWaist,
@@ -19,8 +18,8 @@ import {
 } from './anatomy.js';
 import { pelvicSaddle, saddleColumns, saddleIntervals, saddleRows, saddleSides } from './pelvis.js';
 import { legs } from './stockings.js';
-import { edgeTexture } from '../scene/hem-shadow.js';
 import { body } from '../scene/renderer.js';
+import { mosaicMaterial } from '../scene/privacy-mask.js';
 
 // Sew an opaque fitted brief from the two hip panels, centre joins and a curved gusset.
 // Its lowest binding sits above the reflex joint weights. Both sides sample the same
@@ -363,49 +362,7 @@ const modalBriefs = (() => {
   g.deleteAttribute('normal');
   g.computeVertexNormals();
   g.attributes.normal.array.set(clothNormals);
-  return new THREE.Mesh(
-    g,
-    surfaceMaterial(
-      common +
-        `
- void main(){
-  vec3 N=normalize(vNormal),V=sightLine();
-  if(dot(N,V)<0.)N=-N;
-  // Follow the knitting courses around the pelvis, including at the side
-  // straps. Filter individual loops as soon as they shrink below a pixel.
-  float az=atan(vLocal.x,vLocal.z+.052)/tau;
-  vec2 yarn=vec2(az*708.,vLocal.y*297.);
-  float wale=band(yarn.x+.19*cos(tau*yarn.y));
-  float course=band(yarn.y+.23*cos(tau*yarn.x));
-  float fiber=.60*wale+.40*course;
-  vec2 tex=vec2(az*150.,vLocal.y*46.);
-  float marl=.55*(noise(tex*vec2(2.,4.))-.5)+.45*(noise(tex*vec2(1.5,11.))-.5);
-  vec3 T=normalize(vec3(N.z,0.,-N.x)+vec3(.0001)),B=normalize(cross(N,T));
-  N=normalize(N+.048*wale*T+.030*course*B);
-  float binding=1.-smoothstep(.010,.019,vUv.y);
-  float stitch=bell(vUv.y,.0125,.0017)*(.5+.5*band(az*390.+vLocal.y*210.));
-  // Dusty lilac sampled on the diffusely lit front panel of the reference.
-  vec3 dye=vec3(.794,.676,.819)*(.98+.038*marl+.021*fiber-.031*binding);
-  dye+=binding*vec3(.013,.010,.022);
-  vec3 K=normalize(vec3(-.81,.70,.65)),S=normalize(vec3(.67,.58,-.84));
-  float key=smoothstep(-.35,.90,dot(N,K));
-  float fill=smoothstep(-.18,.94,dot(N,S));
-  // Modal has a broad diffuse response. The leg openings turn into the
-  // occluded underside over a longer arc than the small elastic highlight.
-  vec3 color=dye*(.47+.54*key+.34*fill);
-  float nv=clamp(dot(N,V),0.,1.);
-  float silk=.60*pow(max(dot(N,normalize(K+V)),0.),18.)+.35*pow(max(dot(N,normalize(S+V)),0.),13.);
-  color+=vec3(.116,.113,.109)*silk+.033*pow(1.-nv,2.5)*(.28+.72*max(key,fill));
-  color+=(.023*fiber+.017*marl)*(.55+.45*key)+.032*stitch;
-  float enclosure=bell(vLocal.x,0.,.16)*(1.-smoothstep(3.12,3.46,vLocal.y));
-  color*=1.-.25*enclosure*(.33+.67*smoothstep(-.2,.87,-N.y));
-  color*=1.-.30*seatCavity(vLocal);
-  gl_FragColor=vec4(color*hemLight(vLocal),1.);
- }`,
-      { edgeTexture: { value: edgeTexture } },
-      { side: THREE.DoubleSide, transparent: false, depthWrite: true },
-    ),
-  );
+  return new THREE.Mesh(g, mosaicMaterial);
 })();
 body.add(modalBriefs);
 
