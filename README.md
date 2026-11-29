@@ -8,6 +8,20 @@
 
 ![材质搭配面板选中黑色细网格，放大的模型展示了网纹效果](docs/screenshots/materials.jpg)
 
+## 摄像头手势
+
+点击右上角「手势模式」并允许使用摄像头。张开拇指和食指，把画面中的手套移到丝袜上，再捏合两指抓住织物。保持捏合向侧面拉动：轻拉后松手，织物会回弹；继续拉到张力上限，织物会撕开。
+
+![手势模式下，右上角的手部预览显示关节追踪线，场景中的手套正将丝袜向右拉起](docs/screenshots/gesture-pull.jpg)
+
+*图中使用测试手部画面作为摄像头输入。右上角的追踪线、捏合提示和织物拉伸效果均由应用实时生成。*
+
+手套移动过快或过慢时，可在设置中调节手势移动速度，默认值为 80%。
+
+摄像头需要 HTTPS 或 localhost。识别使用 MediaPipe Hand Landmarker，模型、WASM 和 Worker 均随静态产物分发，只在开启手势时加载。视频帧在浏览器本地处理，关闭手势或切到后台会释放摄像头。
+
+[手部模型来源（float16 v1）](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task) · [MediaPipe 许可证](public/mediapipe-LICENSE.txt)
+
 ## 本地开发
 
 使用 Node.js 22.12 或更高版本，在本目录执行
@@ -27,14 +41,6 @@ npm run preview
 ```
 
 `dist/` 是可独立托管的静态站点。将其中的内容部署到HTTPS 域名根目录，即可从 `/` 直接访问轻扯。如果托管在子目录，例如 `/qingche/`，使用 `npm run build -- --base=/qingche/`。
-
-## 摄像头手势
-
-点击右上角「手势模式」允许使用摄像头，右上角小窗会显示镜像预览。在设置中可调节手势移动速度，默认值为 80%。将模拟手套移到丝袜上，捏合拇指和食指，保持捏合并侧向拉动，轻拉松手可回弹，达到张力上限会撕开。再次张开两指可重新抓取。
-
-摄像头需要 HTTPS 或 localhost。识别使用 MediaPipe Hand Landmarker，模型、WASM 和 Worker 均随静态产物分发，只在开启手势时加载。视频帧在浏览器本地处理，关闭手势或切到后台会释放摄像头。
-
-[手部模型来源（float16 v1）](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task) · [MediaPipe 许可证](public/mediapipe-LICENSE.txt)
 
 ## 代码与素材
 
