@@ -290,6 +290,45 @@ dialog::backdrop {
 #guideTitle {
   margin: 0;
 }
+#sourceDialog {
+  width: min(440px, calc(100% - 28px));
+  padding: 0;
+}
+#sourceDialog form {
+  padding: 26px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+#sourceTitle {
+  margin: 0 24px 0 0;
+}
+#sourceDialog a {
+  color: #365b45;
+  text-underline-offset: 3px;
+}
+#sourceDialog h3 {
+  margin: 20px 0 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 14px;
+}
+#agentPrompt {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: #e4e8dd;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+#copyStatus {
+  margin: 8px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+#copyStatus:empty {
+  margin: 0;
+}
 .group {
   border-top: 1px solid var(--line);
   padding: 15px 0 3px;

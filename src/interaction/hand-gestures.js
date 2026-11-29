@@ -47,7 +47,7 @@ export function initHandGestures() {
 
   function sampleHand(sample, timestamp) {
     drawPreviewSkeleton(sample?.landmarks);
-    if ($('#guide').open || $('#materialPanel').open || !$('#zoomPanel').hidden) {
+    if ($('dialog[open]') || !$('#zoomPanel').hidden) {
       resetHand();
       message('');
       return;

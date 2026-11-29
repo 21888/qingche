@@ -9,6 +9,27 @@ function initStageTools() {
   guide.addEventListener('click', (e) => {
     if (e.target === guide) guide.close();
   });
+  const source = $('#sourceDialog');
+  const copyStatus = $('#copyStatus');
+  $('#projectSource').addEventListener('click', () => {
+    copyStatus.textContent = '';
+    source.showModal();
+  });
+  source.addEventListener('click', (e) => {
+    if (e.target === source) source.close();
+  });
+  // Keep scene shortcuts from handling keys while the source dialog has focus.
+  source.addEventListener('keydown', (e) => e.stopPropagation());
+  $('#copyPrompt').addEventListener('click', async () => {
+    const prompt = $('#agentPrompt');
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+      copyStatus.textContent = '已复制，可以粘贴到你的 Agent 中。';
+    } catch {
+      window.getSelection().selectAllChildren(prompt);
+      copyStatus.textContent = '请手动复制上方已选中的内容。';
+    }
+  });
   const expand = $('#expand');
   function fullLabel() {
     const label =

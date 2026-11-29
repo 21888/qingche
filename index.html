@@ -15,6 +15,9 @@
           <circle cx="12" cy="12" r="8.5" />
           <path d="M9.8 9.3a2.3 2.3 0 0 1 4.5.6c0 1.9-2.3 2-2.3 4m0 2v.2" />
         </symbol>
+        <symbol id="githubIcon" viewBox="0 0 16 16">
+          <path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.44 7.44 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8Z" />
+        </symbol>
         <symbol id="expandIcon" viewBox="0 0 24 24">
           <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" />
         </symbol>
@@ -25,10 +28,9 @@
         <symbol id="viewIcon" viewBox="0 0 24 24">
           <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M4 7.5l8 4.5v9" />
         </symbol>
-        <symbol id="handIcon" viewBox="0 0 24 24">
-          <path
-            d="M7.5 12V6.5a1.4 1.4 0 0 1 2.8 0v4.2-6a1.4 1.4 0 0 1 2.8 0v6-4.6a1.4 1.4 0 0 1 2.8 0v5.2-3a1.4 1.4 0 0 1 2.8 0v5.9c0 3.9-2 6.4-5.8 6.4h-.9c-2.2 0-3.9-1.2-5.1-3l-3.1-4.8a1.4 1.4 0 0 1 2.2-1.7L8 13"
-          />
+        <symbol id="cameraIcon" viewBox="0 0 24 24">
+          <rect x="2.5" y="5.5" width="13" height="13" rx="2.5" />
+          <path d="m15.5 10 6-3.5v11l-6-3.5" />
         </symbol>
         <symbol id="checkIcon" viewBox="0 0 24 24"><path d="m5.5 12 4.2 4.2L18.5 7" /></symbol>
         <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
@@ -54,7 +56,7 @@
         <header class="topbar">
           <div class="brand">轻扯</div>
           <button id="gestureToggle" class="action" type="button" aria-pressed="false">
-            <svg aria-hidden="true"><use href="#handIcon" /></svg><span>手势模式</span>
+            <svg aria-hidden="true"><use href="#cameraIcon" /></svg><span>手势模式</span>
           </button>
           <button
             id="help"
@@ -66,6 +68,10 @@
             aria-controls="guide"
           >
             <svg aria-hidden="true"><use href="#helpIcon" /></svg>
+          </button>
+          <button id="projectSource" class="action" type="button" aria-label="GitHub 项目源码"
+            title="GitHub 项目源码" aria-haspopup="dialog" aria-controls="sourceDialog">
+            <svg aria-hidden="true"><use href="#githubIcon" /></svg><span>源码</span>
           </button>
         </header>
         <div class="gesture-monitor">
@@ -206,6 +212,18 @@
           <div id="skirtPanel" role="tabpanel" aria-labelledby="skirtTab" hidden>
             <div class="swatches" id="skirtSwatches"></div>
           </div>
+        </dialog>
+        <dialog id="sourceDialog" aria-labelledby="sourceTitle">
+          <form method="dialog">
+            <button class="x" aria-label="关闭"><svg aria-hidden="true"><use href="#closeIcon" /></svg></button>
+            <h2 id="sourceTitle">轻扯 · 项目源码</h2>
+            <p>轻扯是一个可以用鼠标、触屏或手势拉动织物的互动实验。</p>
+            <p>项目仓库 · <a href="https://github.com/21888/qingche" target="_blank" rel="noopener">github.com/21888/qingche</a></p>
+            <h3>复制下面的内容到你的 Agent（豆包、Codex 等 AI 工具）中</h3>
+            <p id="agentPrompt">请帮我把 https://github.com/21888/qingche 克隆到本地，按照 README 安装依赖并启动项目，把本地预览地址发给我。等我告诉你想改哪里，再帮我修改。</p>
+            <button class="repair" id="copyPrompt" type="button">复制给 Agent</button>
+            <p id="copyStatus" role="status"></p>
+          </form>
         </dialog>
         <dialog id="guide" aria-labelledby="guideTitle">
           <form method="dialog">
