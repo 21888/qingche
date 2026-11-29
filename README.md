@@ -2,6 +2,12 @@
 
 基于 Three.js r174 的交互式织物模拟。入口为 `index.html` 和 `src/main.js`，通过 Vite 开发和构建。
 
+## 界面预览
+
+![轻扯主界面，模型穿着百褶短裙与墨黑 20 D 丝袜，右腿旁标有捏住并拖动的操作提示](docs/screenshots/overview.jpg)
+
+![材质搭配面板选中黑色细网格，放大的模型展示了网纹效果](docs/screenshots/materials.jpg)
+
 ## 本地开发
 
 使用 Node.js 22.12 或更高版本，在本目录执行
